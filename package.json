@@ -1,36 +1,28 @@
 {
-  "name": "stockflow-backend",
+  "name": "stockflow-frontend",
+  "private": true,
   "version": "1.0.0",
-  "description": "StockFlow - Smart Inventory & Stock Management System (API)",
-  "main": "src/server.js",
+  "type": "module",
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "nodemon src/server.js",
-    "seed": "node src/utils/seed.js",
-    "test": "jest --runInBand --forceExit"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
-  "jest": { "testEnvironment": "node", "testTimeout": 60000 },
-  "license": "ISC",
   "dependencies": {
-    "bcryptjs": "^2.4.3",
-    "cookie-parser": "^1.4.6",
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.5",
-    "express": "^4.19.2",
-    "express-rate-limit": "^7.4.0",
-    "express-validator": "^7.2.0",
-    "helmet": "^7.1.0",
-    "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.5.2",
-    "morgan": "^1.10.0",
-    "nodemailer": "^6.9.14",
-    "socket.io": "^4.7.5"
+    "axios": "^1.7.2",
+    "lucide-react": "^0.424.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-hot-toast": "^2.4.1",
+    "react-router-dom": "^6.26.0",
+    "recharts": "^2.12.7",
+    "socket.io-client": "^4.7.5"
   },
   "devDependencies": {
-    "jest": "^29.7.0",
-    "mongodb-memory-server": "^10.0.0",
-    "nodemon": "^3.1.4",
-    "socket.io-client": "^4.7.5",
-    "supertest": "^7.0.0"
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.40",
+    "tailwindcss": "^3.4.7",
+    "vite": "^5.3.5"
   }
 }
