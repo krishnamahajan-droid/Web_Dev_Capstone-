@@ -401,10 +401,28 @@ Seed script, login, dashboard aggregation, notifications, CSV export; through th
 ### Not verified – please check yourself
 The React screens were **not opened in a browser** during generation. Suggested 10-minute walkthrough: log in as each demo role and check the sidebar; add a product; stock in/out; make a sale and print the invoice; cancel it and confirm stock returns; create + receive a purchase order; drop a product below its threshold and watch the toast/bell update live (use two browser windows); open Reports and export a CSV; as Admin add an employee and deactivate them. Frontend has no automated tests.
 
+## 26. Screenshots Section
+_No screenshots are included. After running the app, add yours here:_
+`![Dashboard](docs/dashboard.png)` `![Products](docs/products.png)` `![New sale](docs/new-sale.png)` `![Invoice](docs/invoice.png)` `![Reports](docs/reports.png)`
 
 ## 27. Future Enhancements / Known Limitations
 - **Known limitations:** employees are created by an Admin who sets a starting password (there is no email-invite link flow); one email = one account across the whole platform; refresh tokens are not tied to device lists in the UI; no automated frontend tests; the frontend bundle is a single ~840 kB chunk (route-based code splitting would help); the in-memory access token means a page reload performs one silent refresh; with `USE_TRANSACTIONS=false` a server crash in the middle of a multi-item sale could leave a partial deduction (use a replica set in production).
 - **Ideas:** barcode scanning, multi-warehouse transfers, PDF invoices, email invites, audit log screen, payment gateway integration, forecasting.
 
 ## 28. Contributors
-Krishna Mahajan
+- _Your name / team members here_
+
+---
+
+## GitHub Deployment Instructions
+```bash
+cd stockflow
+git init
+git add .
+git status            # confirm backend/.env is NOT listed (it is in .gitignore)
+git commit -m "StockFlow: initial commit"
+git branch -M main
+git remote add origin https://github.com/<your-username>/stockflow.git
+git push -u origin main
+```
+**Optional hosting:** backend → Render/Railway (root `backend`, build `npm install`, start `npm start`, set all env vars, `NODE_ENV=production`, `CLIENT_URL=<frontend url>`, Atlas `MONGODB_URI`); frontend → Netlify/Vercel (root `frontend`, build `npm run build`, publish `dist`, set `VITE_API_URL` and `VITE_SOCKET_URL`, add a rewrite of all paths to `/index.html` for React Router). Never commit `.env`.
